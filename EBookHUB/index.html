@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EBookHub Premium - Your Digital Library</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Animation Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+</head>
+<body>
+    <!-- Advanced Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <div class="logo-container">
+                    <i class="fas fa-book-reader logo-icon"></i>
+                    <div class="logo-text">
+                        <span class="logo-main">EBookHub</span>
+                        <span class="logo-sub">Premium</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="loading-animation">
+                <div class="book-loader">
+                    <div class="book-pages">
+                        <div class="page page-1"></div>
+                        <div class="page page-2"></div>
+                        <div class="page page-3"></div>
+                        <div class="page page-4"></div>
+                        <div class="page page-5"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="loading-text">
+                <span class="loading-message">Loading your digital library</span>
+                <div class="loading-dots">
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+            </div>
+            
+            <div class="loading-progress">
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+                <span class="progress-percentage">0%</span>
+            </div>
+        </div>
+        
+        <div class="loading-particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor">
+        <div class="cursor-inner"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo" onclick="showSection('home')">
+                <div class="logo-animation">
+                    <i class="fas fa-book-reader"></i>
+                    <div class="logo-ripple"></div>
+                </div>
+                <span class="logo-text-nav">EBookHub</span>
+                <span class="logo-tagline">Premium</span>
+            </div>
+            
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#home" class="nav-link active" data-text="Home"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="#explore" class="nav-link" data-text="Explore"><i class="fas fa-compass"></i> Explore</a></li>
+                <li><a href="#trending" class="nav-link" data-text="Trending"><i class="fas fa-fire"></i> Trending</a></li>
+                <li><a href="#categories" class="nav-link" data-text="Categories"><i class="fas fa-th-large"></i> Categories</a></li>
+                <li><a href="#library" class="nav-link" id="library-link" style="display: none;" data-text="Library"><i class="fas fa-bookmark"></i> Library</a></li>
+                <li><a href="#profile" class="nav-link" id="profile-link" style="display: none;" data-text="Profile"><i class="fas fa-user-circle"></i> Profile</a></li>
+                <li>
+                    <button class="btn-login magnetic" id="login-btn">
+                        <span class="btn-text">Sign In</span>
+                        <div class="btn-ripple"></div>
+                    </button>
+                </li>
+                <li>
+                    <div class="user-menu" id="user-menu" style="display: none;">
+                        <div class="user-avatar-container">
+                            <img src="" alt="User Avatar" class="user-avatar" id="user-avatar">
+                            <div class="online-indicator"></div>
+                        </div>
+                        <div class="user-dropdown">
+                            <div class="dropdown-arrow"></div>
+                            <div class="user-info">
+                                <span class="user-name" id="user-name"></span>
+                                <span class="user-plan" id="user-plan">Free Plan</span>
+                            </div>
+                            <div class="dropdown-menu" id="dropdown-menu">
+                                <a href="#profile" class="dropdown-item"><i class="fas fa-user"></i> Profile</a>
+                                <a href="#library" class="dropdown-item"><i class="fas fa-bookmark"></i> My Library</a>
+                                <a href="#settings" class="dropdown-item"><i class="fas fa-cog"></i> Settings</a>
+                                <hr>
+                                <a href="#" id="logout-btn" class="dropdown-item"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+            
+            <div class="hamburger" id="hamburger">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="main-container">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <!-- Particles Background -->
+            <div id="particles-js" class="particles-container"></div>
+            
+            <!-- Hero Section -->
+            <div class="hero">
+                <div class="hero-content">
+                    <div class="welcome-message" id="welcome-message">
+                        <!-- Welcome Back Section -->
+                        <div class="welcome-back animate-on-scroll" id="welcome-back" style="display: none;">
+                            <div class="welcome-icon">
+                                <div class="icon-container">
+                                    <i class="fas fa-book-heart"></i>
+                                    <div class="icon-glow"></div>
+                                </div>
+                            </div>
+                            <h2 class="welcome-title">
+                                <span class="welcome-text">Welcome back,</span>
+                                <span class="user-name-animated" id="welcome-user-name"></span>
+                                <span class="welcome-emoji">👋</span>
+                            </h2>
+                            <p class="welcome-subtitle">Ready to continue your reading journey?</p>
+                            
+                            <div class="reading-progress">
+                                <div class="progress-item">
+                                    <div class="progress-icon">
+                                        <i class="fas fa-book-open"></i>
+                                    </div>
+                                    <span class="progress-number counter" id="books-read" data-target="0">0</span>
+                                    <span class="progress-label">Books Read</span>
+                                </div>
+                                <div class="progress-item">
+                                    <div class="progress-icon">
+                                        <i class="fas fa-fire"></i>
+                                    </div>
+                                    <span class="progress-number counter" id="reading-streak" data-target="0">0</span>
+                                    <span class="progress-label">Day Streak</span>
+                                </div>
+                                <div class="progress-item">
+                                    <div class="progress-icon">
+                                        <i class="fas fa-target"></i>
+                                    </div>
+                                    <span class="progress-number counter" id="monthly-goal" data-target="5">5</span>
+                                    <span class="progress-label">Monthly Goal</span>
+                                </div>
+                            </div>
+                            
+                            <div class="quick-actions">
+                                <button class="action-btn primary magnetic" onclick="showSection('library')">
+                                    <span class="btn-content">
+                                        <i class="fas fa-book-open"></i>
+                                        <span>Continue Reading</span>
+                                    </span>
+                                    <div class="btn-bg"></div>
+                                </button>
+                                <button class="action-btn secondary magnetic" onclick="showSection('trending')">
+                                    <span class="btn-content">
+                                        <i class="fas fa-fire"></i>
+                                        <span>Trending Now</span>
+                                    </span>
+                                    <div class="btn-bg"></div>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Join EBookHub Section -->
+                        <div class="join-ebookhub animate-on-scroll" id="join-ebookhub">
+                            <div class="hero-badge floating-badge">
+                                <i class="fas fa-sparkles"></i>
+                                <span class="typewriter" id="typewriter-text">Join 1M+ Happy Readers</span>
+                            </div>
+                            
+                            <h1 class="hero-title">
+                                <span class="title-line line-1">Your Digital</span>
+                                <span class="title-line line-2 gradient-text">Library Awaits</span>
+                                <div class="title-underline"></div>
+                            </h1>
+                            
+                            <p class="hero-description">
+                                <span class="description-line">Discover, read, and collect</span>
+                                <span class="description-highlight">50,000+ premium ebooks</span>
+                                <span class="description-line">from bestselling authors, classic literature, and cutting-edge research across all genres.</span>
+                            </p>
+                            
+                            <div class="feature-highlights">
+                                <div class="highlight-item">
+                                    <div class="highlight-icon">
+                                        <i class="fas fa-infinity"></i>
+                                    </div>
+                                    <span>Unlimited Downloads</span>
+                                </div>
+                                <div class="highlight-item">
+                                    <div class="highlight-icon">
+                                        <i class="fas fa-devices"></i>
+                                    </div>
+                                    <span>All Devices</span>
+                                </div>
+                                <div class="highlight-item">
+                                    <div class="highlight-icon">
+                                        <i class="fas fa-headphones-alt"></i>
+                                    </div>
+                                    <span>24/7 Support</span>
+                                </div>
+                            </div>
+                            
+                            <div class="hero-buttons">
+                                <button class="cta-button primary magnetic" onclick="showAuthModal()">
+                                    <span class="btn-content">
+                                        <i class="fas fa-rocket"></i>
+                                        <span class="btn-main-text">Start Reading Free</span>
+                                        <span class="btn-sub-text">No credit card required</span>
+                                    </span>
+                                    <div class="btn-particles">
+                                        <span class="particle"></span>
+                                        <span class="particle"></span>
+                                        <span class="particle"></span>
+                                    </div>
+                                </button>
+                                <button class="cta-button secondary magnetic" onclick="showSection('explore')">
+                                    <span class="btn-content">
+                                        <i class="fas fa-compass"></i>
+                                        <span>Browse Library</span>
+                                    </span>
+                                    <div class="btn-border"></div>
+                                </button>
+                            </div>
+                            
+                            <div class="social-proof">
+                                <div class="rating-display">
+                                    <div class="stars">
+                                        <i class="fas fa-star star-animated" style="animation-delay: 0.1s"></i>
+                                        <i class="fas fa-star star-animated" style="animation-delay: 0.2s"></i>
+                                        <i class="fas fa-star star-animated" style="animation-delay: 0.3s"></i>
+                                        <i class="fas fa-star star-animated" style="animation-delay: 0.4s"></i>
+                                        <i class="fas fa-star star-animated" style="animation-delay: 0.5s"></i>
+                                    </div>
+                                    <span class="rating-text">4.9/5 from 25,000+ reviews</span>
+                                </div>
+                                <div class="trusted-by">
+                                    <span>Trusted by readers from</span>
+                                    <div class="company-logos">
+                                        <span class="company">Google</span>
+                                        <span class="company">Microsoft</span>
+                                        <span class="company">Apple</span>
+                                        <span class="company">Amazon</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Hero Visual -->
+                <div class="hero-visual">
+                    <div class="device-mockup">
+                        <div class="device-frame">
+                            <div class="device-screen">
+                                <div class="screen-content">
+                                    <div class="virtual-book">
+                                        <div class="book-cover">
+                                            <div class="book-title">The Art of Reading</div>
+                                            <div class="book-author">by EBookHub</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="floating-books-3d">
+                        <div class="book-3d book-1 magnetic" data-tilt>
+                            <div class="book-spine" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                                <span>Fiction</span>
+                            </div>
+                        </div>
+                        <div class="book-3d book-2 magnetic" data-tilt>
+                            <div class="book-spine" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
+                                <span>Romance</span>
+                            </div>
+                        </div>
+                        <div class="book-3d book-3 magnetic" data-tilt>
+                            <div class="book-spine" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+                                <span>Sci-Fi</span>
+                            </div>
+                        </div>
+                        <div class="book-3d book-4 magnetic" data-tilt>
+                            <div class="book-spine" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">
+                                <span>Business</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="hero-orbs">
+                        <div class="orb orb-1"></div>
+                        <div class="orb orb-2"></div>
+                        <div class="orb orb-3"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trending Section -->
+            <section class="trending-now-section animate-on-scroll">
+                <div class="section-header-enhanced">
+                    <div class="header-content">
+                        <div class="header-badge">
+                            <i class="fas fa-fire fire-animated"></i>
+                            <span>Trending</span>
+                        </div>
+                        <h2 class="section-title">
+                            <span class="title-word">What</span>
+                            <span class="title-word">Everyone's</span>
+                            <span class="title-word gradient-text">Reading</span>
+                        </h2>
+                        <p class="section-subtitle">Discover the most popular books this week</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="view-all-btn magnetic" onclick="showSection('trending')">
+                            <span>View All</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="trending-books-carousel" id="trending-carousel">
+                    <!-- Trending books will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Categories Showcase -->
+            <section class="categories-showcase animate-on-scroll">
+                <div class="section-header-enhanced">
+                    <div class="header-content">
+                        <div class="header-badge">
+                            <i class="fas fa-th-large"></i>
+                            <span>Explore</span>
+                        </div>
+                        <h2 class="section-title">
+                            <span class="title-word">Browse</span>
+                            <span class="title-word">by</span>
+                            <span class="title-word gradient-text">Category</span>
+                        </h2>
+                        <p class="section-subtitle">Find your next favorite book in any genre</p>
+                    </div>
+                </div>
+                
+                <div class="categories-grid-home" id="categories-grid">
+                    <!-- Categories will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section class="features-section animate-on-scroll">
+                <div class="section-header-enhanced">
+                    <h2 class="section-title">
+                        <span class="title-word">Why</span>
+                        <span class="title-word">Choose</span>
+                        <span class="title-word gradient-text">EBookHub</span>
+                        <span class="title-word">Premium?</span>
+                    </h2>
+                    <p class="section-subtitle">Experience the future of digital reading</p>
+                </div>
+                
+                <div class="features-grid">
+                    <div class="feature-card premium magnetic">
+                        <div class="feature-icon">
+                            <i class="fas fa-download"></i>
+                            <div class="icon-bg"></div>
+                        </div>
+                        <h3>Instant Access</h3>
+                        <p>Download and read offline on any device with lightning-fast delivery.</p>
+                        <div class="feature-highlight">Start reading in seconds</div>
+                        <div class="card-glow"></div>
+                    </div>
+                    
+                    <div class="feature-card premium magnetic">
+                        <div class="feature-icon">
+                            <i class="fas fa-crown"></i>
+                            <div class="icon-bg"></div>
+                        </div>
+                        <h3>Premium Quality</h3>
+                        <p>High-resolution images, perfect formatting, and enhanced reading experience.</p>
+                        <div class="feature-highlight">Crystal clear text</div>
+                        <div class="card-glow"></div>
+                    </div>
+                    
+                    <div class="feature-card premium magnetic">
+                        <div class="feature-icon">
+                            <i class="fas fa-sync-alt"></i>
+                            <div class="icon-bg"></div>
+                        </div>
+                        <h3>Cloud Sync</h3>
+                        <p>Continue reading seamlessly across all your devices.</p>
+                        <div class="feature-highlight">Never lose your place</div>
+                        <div class="card-glow"></div>
+                    </div>
+                    
+                    <div class="feature-card premium magnetic">
+                        <div class="feature-icon">
+                            <i class="fas fa-brain"></i>
+                            <div class="icon-bg"></div>
+                        </div>
+                        <h3>Smart Recommendations</h3>
+                        <p>AI-powered suggestions based on your reading history.</p>
+                        <div class="feature-highlight">Discover new favorites</div>
+                        <div class="card-glow"></div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- Explore Section -->
+        <section id="explore" class="section">
+            <div class="explore-page">
+                <div class="explore-header">
+                    <h1><i class="fas fa-compass"></i> Explore Books</h1>
+                    <p>Discover your next favorite read from our vast collection</p>
+                </div>
+                
+                <div class="explore-filters">
+                    <div class="filter-group">
+                        <label>Search:</label>
+                        <input type="text" id="search-input" placeholder="Search books, authors..." class="search-input">
+                    </div>
+                    <div class="filter-group">
+                        <label>Category:</label>
+                        <select id="category-filter" class="filter-select">
+                            <option value="">All Categories</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Sort by:</label>
+                        <select id="sort-filter" class="filter-select">
+                            <option value="popularity">Popularity</option>
+                            <option value="rating">Rating</option>
+                            <option value="newest">Newest</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="books-grid" id="explore-books-grid">
+                    <!-- Books will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Trending Section -->
+        <section id="trending" class="section">
+            <div class="trending-page">
+                <div class="trending-header">
+                    <h1><i class="fas fa-fire"></i> Trending Books</h1>
+                    <p>Most popular books this week</p>
+                </div>
+                
+                <div class="trending-tabs">
+                    <button class="trending-tab active" data-period="week">This Week</button>
+                    <button class="trending-tab" data-period="month">This Month</button>
+                    <button class="trending-tab" data-period="year">This Year</button>
+                </div>
+                
+                <div class="books-grid" id="trending-books-grid">
+                    <!-- Trending books will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section id="categories" class="section">
+            <div class="categories-page">
+                <div class="categories-header">
+                    <h1><i class="fas fa-th-large"></i> Browse Categories</h1>
+                    <p>Explore books across all genres and topics</p>
+                </div>
+                
+                <div class="categories-main-grid" id="categories-main-grid">
+                    <!-- Categories will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Library Section -->
+        <section id="library" class="section">
+            <div class="library-page">
+                <div class="library-header">
+                    <h1><i class="fas fa-bookmark"></i> My Library</h1>
+                    <p>Your personal collection of books</p>
+                </div>
+                
+                <div class="library-tabs">
+                    <button class="library-tab active" data-tab="purchased">Purchased</button>
+                    <button class="library-tab" data-tab="wishlist">Wishlist</button>
+                    <button class="library-tab" data-tab="reading">Currently Reading</button>
+                </div>
+                
+                <div class="library-content">
+                    <div id="library-purchased" class="library-tab-content active">
+                        <div class="books-grid" id="purchased-books-grid">
+                            <!-- Purchased books will be loaded here -->
+                        </div>
+                    </div>
+                    <div id="library-wishlist" class="library-tab-content">
+                        <div class="books-grid" id="wishlist-books-grid">
+                            <!-- Wishlist books will be loaded here -->
+                        </div>
+                    </div>
+                    <div id="library-reading" class="library-tab-content">
+                        <div class="books-grid" id="reading-books-grid">
+                            <!-- Currently reading books will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="profile" class="section">
+            <div class="profile-page">
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        <img src="" alt="Profile Avatar" id="profile-avatar">
+                        <button class="edit-avatar-btn"><i class="fas fa-camera"></i></button>
+                    </div>
+                    <div class="profile-info">
+                        <h1 id="profile-name">User Name</h1>
+                        <p id="profile-email">user@example.com</p>
+                        <span class="profile-plan" id="profile-plan-badge">Free Plan</span>
+                    </div>
+                </div>
+                
+                <div class="profile-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-book"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-number" id="profile-books-count">0</span>
+                            <span class="stat-label">Books Read</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-fire"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-number" id="profile-streak">0</span>
+                            <span class="stat-label">Day Streak</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-heart"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-number" id="profile-wishlist-count">0</span>
+                            <span class="stat-label">Wishlist</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-number" id="profile-reading-time">0h</span>
+                            <span class="stat-label">Reading Time</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="profile-sections">
+                    <div class="profile-section">
+                        <h3>Reading Goal</h3>
+                        <div class="reading-goal">
+                            <div class="goal-progress">
+                                <div class="goal-circle">
+                                    <span class="goal-percentage" id="goal-percentage">0%</span>
+                                </div>
+                            </div>
+                            <div class="goal-info">
+                                <p><span id="books-this-month">0</span> of <span id="monthly-goal-target">5</span> books this month</p>
+                                <button class="edit-goal-btn">Edit Goal</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Authentication Modal -->
+    <div id="auth-modal" class="modal auth-modal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content auth-modal-content">
+            <button class="close-btn" onclick="closeAuthModal()">
+                <span class="close-line"></span>
+                <span class="close-line"></span>
+            </button>
+            
+            <div class="auth-container">
+                <div class="auth-visual">
+                    <div class="auth-hero">
+                        <div class="auth-logo">
+                            <i class="fas fa-book-reader"></i>
+                            <span>EBookHub</span>
+                            <div class="logo-pulse"></div>
+                        </div>
+                        <h2 class="auth-title">Join millions of readers worldwide</h2>
+                        <div class="auth-features">
+                            <div class="auth-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>50,000+ Premium Books</span>
+                            </div>
+                            <div class="auth-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Unlimited Downloads</span>
+                            </div>
+                            <div class="auth-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>All Devices Sync</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="auth-forms">
+                    <div class="auth-tabs">
+                        <button class="tab-btn active" data-tab="login">
+                            <span class="tab-text">Sign In</span>
+                            <div class="tab-indicator"></div>
+                        </button>
+                        <button class="tab-btn" data-tab="register">
+                            <span class="tab-text">Join Free</span>
+                            <div class="tab-indicator"></div>
+                        </button>
+                    </div>
+                    
+                    <!-- Login Form -->
+                    <div id="login-form" class="auth-form active">
+                        <h3 class="form-title">Welcome Back!</h3>
+                        <p class="form-subtitle">Sign in to continue your reading journey</p>
+                        
+                        <form id="loginForm" class="animated-form">
+                            <div class="input-group floating-label">
+                                <input type="email" id="loginEmail" required>
+                                <label for="loginEmail">Email Address</label>
+                                <i class="fas fa-envelope input-icon"></i>
+                                <div class="input-line"></div>
+                            </div>
+                            
+                            <div class="input-group floating-label">
+                                <input type="password" id="loginPassword" required>
+                                <label for="loginPassword">Password</label>
+                                <i class="fas fa-lock input-icon"></i>
+                                <button type="button" class="password-toggle" onclick="togglePassword('loginPassword')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <div class="input-line"></div>
+                            </div>
+                            
+                            <div class="form-options">
+                                <label class="custom-checkbox">
+                                    <input type="checkbox" id="rememberMe">
+                                    <span class="checkmark">
+                                        <i class="fas fa-check"></i>
+                                    </span>
+                                    <span class="checkbox-text">Remember me</span>
+                                </label>
+                                <a href="#" class="forgot-password">Forgot password?</a>
+                            </div>
+                            
+                            <button type="submit" class="auth-btn magnetic">
+                                <span class="btn-text">Sign In</span>
+                                <div class="btn-ripple"></div>
+                            </button>
+                        </form>
+                        
+                        <div class="auth-divider">
+                            <span>or continue with</span>
+                        </div>
+                        
+                        <div class="social-login">
+                            <button class="social-btn google magnetic">
+                                <i class="fab fa-google"></i>
+                                <span>Google</span>
+                            </button>
+                            <button class="social-btn facebook magnetic">
+                                <i class="fab fa-facebook-f"></i>
+                                <span>Facebook</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Register Form -->
+                    <div id="register-form" class="auth-form">
+                        <h3 class="form-title">Join EBookHub</h3>
+                        <p class="form-subtitle">Create your account and start reading today</p>
+                        
+                        <form id="registerForm" class="animated-form">
+                            <div class="input-group floating-label">
+                                <input type="text" id="registerName" required>
+                                <label for="registerName">Full Name</label>
+                                <i class="fas fa-user input-icon"></i>
+                                <div class="input-line"></div>
+                            </div>
+                            
+                            <div class="input-group floating-label">
+                                <input type="email" id="registerEmail" required>
+                                <label for="registerEmail">Email Address</label>
+                                <i class="fas fa-envelope input-icon"></i>
+                                <div class="input-line"></div>
+                            </div>
+                            
+                            <div class="input-group floating-label">
+                                <input type="password" id="registerPassword" required>
+                                <label for="registerPassword">Create Password</label>
+                                <i class="fas fa-lock input-icon"></i>
+                                <button type="button" class="password-toggle" onclick="togglePassword('registerPassword')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <div class="input-line"></div>
+                                <div class="password-strength" id="passwordStrength">
+                                    <div class="strength-bar">
+                                        <div class="strength-fill"></div>
+                                    </div>
+                                    <span class="strength-text">Weak</span>
+                                </div>
+                            </div>
+                            
+                            <div class="form-options">
+                                <label class="custom-checkbox">
+                                    <input type="checkbox" id="agreeTerms" required>
+                                    <span class="checkmark">
+                                        <i class="fas fa-check"></i>
+                                    </span>
+                                    <span class="checkbox-text">
+                                        I agree to the <a href="#">Terms</a> and <a href="#">Privacy Policy</a>
+                                    </span>
+                                </label>
+                            </div>
+                            
+                            <button type="submit" class="auth-btn magnetic">
+                                <span class="btn-text">Create Account</span>
+                                <div class="btn-ripple"></div>
+                            </button>
+                        </form>
+                        
+                        <div class="auth-divider">
+                            <span>or continue with</span>
+                        </div>
+                        
+                        <div class="social-login">
+                            <button class="social-btn google magnetic">
+                                <i class="fab fa-google"></i>
+                                <span>Google</span>
+                            </button>
+                            <button class="social-btn facebook magnetic">
+                                <i class="fab fa-facebook-f"></i>
+                                <span>Facebook</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Book Preview Modal -->
+    <div id="book-preview-modal" class="modal book-modal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content book-modal-content">
+            <button class="close-btn" onclick="closeBookModal()">
+                <span class="close-line"></span>
+                <span class="close-line"></span>
+            </button>
+            
+            <div class="book-preview-container">
+                <div class="book-preview-image">
+                    <div class="book-cover-large" id="preview-book-cover"></div>
+                    <div class="book-actions">
+                        <button class="action-btn primary" id="preview-download-btn">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                        <button class="action-btn secondary" id="preview-wishlist-btn">
+                            <i class="fas fa-heart"></i> Wishlist
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="book-preview-info">
+                    <h2 id="preview-book-title"></h2>
+                    <p class="preview-book-author">by <span id="preview-book-author"></span></p>
+                    
+                    <div class="book-rating">
+                        <div class="stars" id="preview-book-rating"></div>
+                        <span class="rating-count" id="preview-rating-count"></span>
+                    </div>
+                    
+                    <div class="book-price">
+                        <span class="current-price" id="preview-current-price"></span>
+                        <span class="original-price" id="preview-original-price"></span>
+                        <span class="discount" id="preview-discount"></span>
+                    </div>
+                    
+                    <div class="book-meta">
+                        <div class="meta-item">
+                            <span class="meta-label">Category:</span>
+                            <span class="meta-value" id="preview-category"></span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Pages:</span>
+                            <span class="meta-value" id="preview-pages"></span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Publisher:</span>
+                            <span class="meta-value" id="preview-publisher"></span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Year:</span>
+                            <span class="meta-value" id="preview-year"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="book-description">
+                        <h4>About this book</h4>
+                        <p id="preview-description"></p>
+                    </div>
+                    
+                    <div class="book-tags" id="preview-tags">
+                        <!-- Tags will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="styles.css"></script>
+    <script src="app.js"></script>
+</body>
+</html>
